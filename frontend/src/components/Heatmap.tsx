@@ -28,14 +28,18 @@ const featureGroups = [
      'stableIncome', 'identification']},
   { name: 'D2', features: ['environment', 'trash', 'garbage', 'water', 'healthServices', 'mentalHealthServices', 'nutritiousDiet',
     'foodAccess', 'physicalActivity', 'addiction', 'householdViolence', 'hygiene', 'sexualHealth', 'healthyTeeth', 'healthyVision',
-  'vaccines', 'insurance', 'accessToHealth', 'healthChecks', 'nutrition', 'responsibleConsumption', 'mentalhealth', 'healthyVision', 'vaccines']},  
+  'vaccines', 'insurance', 'accessToHealth', 'healthChecks', 'nutrition', 'responsibleConsumption', 'mentalhealth', 'healthyVision', 'vaccines','drinkingWaterAccess',
+'garbageDisposal', 'accessToHealthServices', 'alimentation', 'eyesight', 'dentalCare', 'personalHygiene','unpollutedEnvironment']},  
   { name: 'D3', features: ['stableHousing', 'safeHouse', 'enoughSpace', 'kitchen', 'bathroom', 'appliances',
-    'phone', 'clothing', 'safety', 'securityOfProperty', 'electricity', 'transportation', 'safeHousing', 'comfort', 'bedrooms', 'personalSafety', 'roads']},
+    'phone', 'clothing', 'safety', 'securityOfProperty', 'electricity', 'transportation', 'safeHousing', 'comfort', 'bedrooms', 'personalSafety', 'roads',
+  'electricityAccess', 'clothingAndFootwear']},
   { name: 'D4', features: ['schooling', 'literacy', 'incarceration', 'generateIncome', 'internet', 'entertainment',
-    'discrimination', 'community', 'diversity']},
-  { name: 'D5', features: ['closeRelationships', 'civicEngagement', 'resolveProblems'] },
+    'discrimination', 'community', 'diversity', 'readAndWrite', 'middleEducation', 'knowledgeAndSkillsToGenerateIncome','capacityToPlanAndBudget', 'schoolSuppliesAndBooks',
+  'accessToInformation','accessToEntertainment', 'culturalTraditionsAndHeritage', 'respectForDiversity', 'awarenessOfHumanRights']},
+  { name: 'D5', features: ['closeRelationships', 'civicEngagement', 'resolveProblems', 'influenceInPublicSector', 'socialCapital', 'abilityToSolveProblemsAndConflicts','registeredToVoteAndVotesInElections'] },
   { name: 'D6', features: ['selfEfficacy', 'selfConfidence', 'emotionalWellBeing', 'emotionalIntelligence', 'advocacy', 'familyCoexistence',
-    'spiritualWellBeing', 'agency', 'continuousLearning', 'autonomy', 'selfEsteem', 'emotionalControl', 'goals', 'votes', 'supportNetwork', 'childProtection']},
+    'spiritualWellBeing', 'agency', 'continuousLearning', 'autonomy', 'selfEsteem', 'emotionalControl', 'goals', 'votes', 'supportNetwork', 'childProtection',
+  'registeredToVote', 'abilityToSolveProblems', 'entrepreneurialSpirit', 'autonomyDecisions', 'awarenessOfNeeds']},
 ];
 
 export function Heatmap({ onGroupFeatureClick, onHover, family, searchValue }: {
@@ -337,7 +341,10 @@ export function Heatmap({ onGroupFeatureClick, onHover, family, searchValue }: {
         onGroupFeatureClick?.(box.features);
         setSelectedGroup(box.label);
         setIsLoading(true);
-        setSelectedFeature(box.features[0]);
+        const foundFeature = box.features.find(feature => featureNames.includes(feature));
+        if (foundFeature) {
+          setSelectedFeature(foundFeature);
+        }
         return;
       }
     }

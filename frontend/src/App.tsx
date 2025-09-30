@@ -55,6 +55,7 @@ function App() {
 
   const handleGroupFeatureClick = async (groupFeature: string[]) => {
     const res = await axios.post("http://34.201.136.23/umap", {
+    //const res = await axios.post("http://127.0.0.1:8000/umap", {
       filename: selectedDataset.trim().concat(".xlsx"),
       selectedFeatures: groupFeature,
       n_neighbors: neighbours,

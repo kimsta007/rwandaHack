@@ -2,7 +2,7 @@ import { Card, Text, Title } from '@mantine/core';
 import { useStore } from '../store/useStore';
 
 export function FamilyInfo({ familyCode, surveyNumber }: { familyCode: string | null, surveyNumber: string | null }) {
-  const { data } = useStore();
+  const { data, selectedDataset } = useStore();
   const familyData = data.find(
     (d) => d.familyCode === familyCode && d.surveyNumber === surveyNumber
   );
@@ -12,7 +12,7 @@ export function FamilyInfo({ familyCode, surveyNumber }: { familyCode: string | 
   }
 
   return (
-    <Card withBorder radius="md" p="lg" mt="md" style={{ height: '600px' }}>
+    selectedDataset != "Rwanda" && <Card withBorder radius="md" p="lg" mt="md" style={{ height: '600px' }}>
       <Title order={4} mb="sm">Family Information</Title>
       <Text mb="xs"><strong>People in the household:</strong> {familyData?.houseHold}</Text>
       <Text mb="xs"><strong>Race:</strong> {familyData?.race}</Text>
